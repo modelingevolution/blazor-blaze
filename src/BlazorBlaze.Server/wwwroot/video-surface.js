@@ -25,6 +25,14 @@ function syncVideoClass() {
     document.documentElement.classList.toggle(VIDEO_CLASS, _activeAdapters.size > 0);
 }
 
+// Bug 591: Blazor enhanced navigation writes the server's <html class> back over the live one (DomSync), which drops
+// np-video. An adapter whose VideoSurface survives that navigation is not re-created, so nothing would add the class
+// again and the page would paint opaque over the still-running video. Re-sync on every change of the html class;
+// the re-sync is skipped when the class is already right, so this does not loop.
+new MutationObserver(() => {
+    if (document.documentElement.classList.contains(VIDEO_CLASS) !== (_activeAdapters.size > 0)) syncVideoClass();
+}).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
 // After the last observed change, keep re-measuring for this many animation frames before going
 // idle. The fullscreen-exit reflow settles over several frames, and on WebKitGTK (the kiosk
 // webview) the ResizeObserver/MutationObserver callbacks during that heavy relayout are
