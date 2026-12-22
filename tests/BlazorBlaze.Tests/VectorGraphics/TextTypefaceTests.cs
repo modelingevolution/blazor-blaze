@@ -6,11 +6,11 @@ namespace ModelingEvolution.BlazorBlaze.Tests.VectorGraphics;
 /// <summary>
 /// The client draws text with the font it ships, not the platform's default typeface: a character the typeface has no glyph for is drawn
 /// as a hollow box (glyph id 0), and the WebAssembly player's default has none for the lead-in's warning sign or the arrow (seen in the
-/// native player, 2026-12-22).
+/// native player).
 /// </summary>
 public class TextTypefaceTests
 {
-    // What the rocket-welder overlay draws beyond basic Latin: the lead-in's sign, Polish letters, the arrow, the degree and the times sign.
+    // What a consuming application's overlay draws beyond basic Latin: the lead-in's sign, Polish letters, the arrow, the degree and the times sign.
     private const string Drawn = "⚠ąęłńśźżćóŁ→°×";
 
     [Fact]

@@ -38,7 +38,7 @@
     <!-- The text typeface (SKPaintCache.TextTypeface): DejaVu Sans 2.37 from the upstream release archive, read once from the assembly. -->
     <EmbeddedResource Include="VectorGraphics/Fonts/DejaVuSans.ttf" LogicalName="BlazorBlaze.VectorGraphics.Fonts.DejaVuSans.ttf" />
     <!-- Its licence, unedited from the same release archive: shipped in the package as a third-party notice. -->
-    <None Include="VectorGraphics/Fonts/LICENSE" Pack="true" PackagePath="THIRD-PARTY-NOTICES/DejaVu-Fonts/LICENSE" />
+    <None Include="VectorGraphics/Fonts/LICENSE" Pack="true" PackagePath="THIRD-PARTY-NOTICES/DejaVu-Fonts/" />
   </ItemGroup>
 
 </Project>
